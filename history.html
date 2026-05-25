@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>작업 이력</title>
+<style>
+  body { font-family: 'Malgun Gothic', sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; background: #f5f5f5; color: #333; }
+  h1 { border-bottom: 2px solid #333; padding-bottom: 10px; }
+  h2 { color: #1a73e8; margin-top: 30px; }
+  ul { line-height: 1.8; }
+  .date { color: #666; font-size: 0.9em; }
+</style>
+</head>
+<body>
+<h1>WebPage PNG Capture - 작업 이력</h1>
+
+<h2>v1.0.0 - 프로젝트 초기 구현 <span class="date">(2026-05-25)</span></h2>
+<ul>
+  <li>프로젝트 부트스트랩: npm, TypeScript, Vite, Vitest 설정</li>
+  <li>Chrome Extension Manifest V3 구성</li>
+  <li>공유 타입 시스템 구현 (messages.ts, errors.ts, logger.ts, png-encoder.ts)</li>
+  <li>보이는 영역(Visible) 캡처 기능 구현 (FR-01)</li>
+  <li>전체 페이지(Full Page) 캡처 기능 구현 (FR-02)</li>
+  <li>고정 요소(fixed/sticky) 토글 기능 구현 (FR-03)</li>
+  <li>CSS 셀렉터 영역 캡처 기능 구현 (FR-04)</li>
+  <li>파일 저장 및 옵션 기능 구현 (FR-05)</li>
+  <li>OffscreenCanvas 기반 이미지 합성(stitching) 구현</li>
+  <li>captureVisibleTab 속도 제한 대응: exponential backoff (최대 3회 재시도)</li>
+  <li>에러 처리: 보호 페이지, 캔버스 크기 초과, 셀렉터 오류 등</li>
+  <li>i18n: 한국어/영어 지원</li>
+  <li>단위 테스트 49개 작성 (messages, errors, measure, stitcher, fixed-toggler)</li>
+  <li>Popup UI 구현 (340x380px, 다크 테마)</li>
+  <li>키보드 단축키: Ctrl+Shift+S (현재 화면), Ctrl+Shift+F (전체 페이지)</li>
+</ul>
+
+</body>
+</html>

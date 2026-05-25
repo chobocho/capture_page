@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>TODO 목록</title>
+<style>
+  body { font-family: 'Malgun Gothic', sans-serif; max-width: 800px; margin: 40px auto; padding: 0 20px; background: #f5f5f5; color: #333; }
+  h1 { border-bottom: 2px solid #333; padding-bottom: 10px; }
+  h2 { color: #1a73e8; margin-top: 30px; }
+  ul { line-height: 2; list-style: none; padding-left: 0; }
+  li { padding: 4px 0; }
+</style>
+</head>
+<body>
+<h1>WebPage PNG Capture - TODO</h1>
+
+<h2>P1. Bootstrap</h2>
+<ul>
+  <li>npm init + devDependencies 설치 ✅</li>
+  <li>tsconfig.json 설정 ✅</li>
+  <li>vite.config.ts 설정 (메인 + content script) ✅</li>
+  <li>manifest.json (MV3) 작성 ✅</li>
+  <li>Popup skeleton UI 구현 ✅</li>
+  <li>빌드 + unpacked 로드 확인 ✅</li>
+</ul>
+
+<h2>P2. Visible Capture (FR-01)</h2>
+<ul>
+  <li>service_worker.ts 구현 ✅</li>
+  <li>popup ↔ background 메시지 연동 ✅</li>
+  <li>chrome.downloads 파일 저장 ✅</li>
+</ul>
+
+<h2>P3. Full Page (FR-02)</h2>
+<ul>
+  <li>measure.ts - 페이지 메트릭 수집 ✅</li>
+  <li>scroller.ts - 스크롤 제어 + 안정화 ✅</li>
+  <li>stitcher.ts - OffscreenCanvas 이미지 합성 ✅</li>
+  <li>full-page 오케스트레이션 ✅</li>
+</ul>
+
+<h2>P4. Fixed handling (FR-03)</h2>
+<ul>
+  <li>fixed-toggler.ts 구현 ✅</li>
+  <li>캡처 루프에 통합 ✅</li>
+</ul>
+
+<h2>P5. Selector + Options (FR-04, FR-05)</h2>
+<ul>
+  <li>CSS 셀렉터 영역 캡처 ✅</li>
+  <li>chrome.storage.local 옵션 저장 ✅</li>
+  <li>i18n (한국어/영어) ✅</li>
+</ul>
+
+<h2>P6. Hardening</h2>
+<ul>
+  <li>에러 처리 (보호 페이지, quota, 크기 초과) ✅</li>
+  <li>exponential backoff (captureVisibleTab) ✅</li>
+  <li>단위 테스트 49개 작성 ✅</li>
+  <li>테스트 커버리지 80% 이상 달성</li>
+</ul>
+
+<h2>P7. Release</h2>
+<ul>
+  <li>아이콘 생성 ✅</li>
+  <li>readme.md 작성 ✅</li>
+  <li>LICENSE 파일 ✅</li>
+  <li>Chrome Web Store 제출</li>
+</ul>
+
+</body>
+</html>

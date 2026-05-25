@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WebPage → PNG Capture Extension | 작업지시서</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #0f1115;
+    --bg-soft:   #161a22;
+    --panel:     #1c2130;
+    --border:    #2a3142;
+    --text:      #e6e8ee;
+    --text-dim:  #8b94a8;
+    --accent:    #7cf9c3;   /* mint */
+    --accent-2:  #ffb547;   /* amber */
+    --accent-3:  #ff6b6b;   /* coral */
+    --link:      #82b1ff;
+    --mono:      'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sans:      'IBM Plex Sans KR', system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    max-width: 1400px;
+    margin: 0 auto;
+    min-height: 100vh;
+  }
+  /* ===== Sidebar ===== */
+  aside {
+    background: var(--bg-soft);
+    border-right: 1px solid var(--border);
+    padding: 32px 24px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+  }
+  .brand {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .brand-title {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 32px;
+  }
+  nav ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    counter-reset: nav;
+  }
+  nav li {
+    counter-increment: nav;
+    margin-bottom: 4px;
+  }
+  nav a {
+    display: block;
+    padding: 8px 12px;
+    color: var(--text-dim);
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 13px;
+    transition: all 0.15s ease;
+    border-left: 2px solid transparent;
+  }
+  nav a::before {
+    content: counter(nav, decimal-leading-zero);
+    font-family: var(--mono);
+    color: var(--border);
+    margin-right: 10px;
+    font-size: 11px;
+  }
+  nav a:hover {
+    color: var(--text);
+    border-left-color: var(--accent);
+    background: rgba(124, 249, 195, 0.04);
+  }
+  .meta-block {
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px dashed var(--border);
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    line-height: 1.8;
+  }
+  .meta-block span { color: var(--accent-2); }
+
+  /* ===== Main ===== */
+  main { padding: 56px 64px 120px; max-width: 980px; }
+  header.doc-header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 32px;
+    margin-bottom: 48px;
+  }
+  .tag-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 3px;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    letter-spacing: 0.05em;
+  }
+  .tag.mv3   { color: var(--accent);   border-color: rgba(124, 249, 195, 0.3); }
+  .tag.prio  { color: var(--accent-3); border-color: rgba(255, 107, 107, 0.3); }
+  .tag.ver   { color: var(--accent-2); border-color: rgba(255, 181, 71,  0.3); }
+  h1 {
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0 0 16px;
+    letter-spacing: -0.02em;
+  }
+  .subtitle {
+    color: var(--text-dim);
+    font-size: 16px;
+    max-width: 720px;
+  }
+  h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 56px 0 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    letter-spacing: -0.01em;
+  }
+  h2::before {
+    content: '§ ';
+    color: var(--accent);
+    font-family: var(--mono);
+    font-weight: 500;
+  }
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    margin: 28px 0 10px;
+    color: var(--text);
+  }
+  h3 .id {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent-2);
+    margin-right: 10px;
+    font-weight: 500;
+  }
+  p { margin: 0 0 14px; }
+  code {
+    font-family: var(--mono);
+    font-size: 0.88em;
+    background: var(--panel);
+    color: var(--accent);
+    padding: 2px 6px;
+    border-radius: 3px;
+    border: 1px solid var(--border);
+  }
+  pre {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 18px 20px;
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 16px 0;
+    position: relative;
+  }
+  pre::before {
+    content: attr(data-lang);
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  pre code {
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--text);
+  }
+  /* Naive syntax tinting via spans */
+  .k  { color: #ff79c6; }   /* keyword */
+  .s  { color: #f1fa8c; }   /* string */
+  .c  { color: #6272a4; font-style: italic; }   /* comment */
+  .n  { color: #8be9fd; }   /* name/identifier */
+  .fn { color: var(--accent-2); }
+  .o  { color: var(--text-dim); }
+  ul, ol { padding-left: 22px; margin: 8px 0 16px; }
+  li { margin-bottom: 6px; }
+  ul li::marker { color: var(--accent); }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  th, td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-dim);
+    font-weight: 600;
+    border-bottom: 1px solid var(--accent);
+  }
+  td code { font-size: 12px; }
+
+  /* Callouts */
+  .callout {
+    border-left: 3px solid var(--accent);
+    background: rgba(124, 249, 195, 0.05);
+    padding: 14px 18px;
+    border-radius: 0 4px 4px 0;
+    margin: 18px 0;
+    font-size: 14px;
+  }
+  .callout.warn   { border-color: var(--accent-3); background: rgba(255, 107, 107, 0.06); }
+  .callout.info   { border-color: var(--link);     background: rgba(130, 177, 255, 0.06); }
+  .callout strong {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 4px;
+    color: var(--accent);
+  }
+  .callout.warn strong { color: var(--accent-3); }
+  .callout.info strong { color: var(--link); }
+
+  /* ASCII tree / diagrams */
+  .ascii {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 18px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--text);
+    white-space: pre;
+    overflow-x: auto;
+    margin: 16px 0;
+  }
+  .ascii .dim { color: var(--text-dim); }
+  .ascii .hi  { color: var(--accent); }
+
+  /* Acceptance / Checklist */
+  .checklist {
+    list-style: none;
+    padding: 0;
+  }
+  .checklist li {
+    padding: 8px 0 8px 28px;
+    position: relative;
+    border-bottom: 1px dashed var(--border);
+  }
+  .checklist li::before {
+    content: '☐';
+    position: absolute;
+    left: 4px;
+    top: 8px;
+    font-family: var(--mono);
+    color: var(--accent);
+    font-size: 14px;
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 80px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-dim);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    aside { position: relative; height: auto; }
+    main { padding: 32px 24px 80px; }
+    h1 { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- ====== Sidebar ====== -->
+  <aside>
+    <div class="brand">SPEC // v1.0</div>
+    <div class="brand-title">WebPage → PNG<br>Chrome Extension</div>
+    <nav>
+      <ol>
+        <li><a href="#overview">개요 및 목표</a></li>
+        <li><a href="#scope">범위 / 비범위</a></li>
+        <li><a href="#stack">기술 스택</a></li>
+        <li><a href="#architecture">아키텍처</a></li>
+        <li><a href="#structure">파일 구조</a></li>
+        <li><a href="#manifest">manifest.json</a></li>
+        <li><a href="#features">기능 명세 (FR)</a></li>
+        <li><a href="#capture">캡처 알고리즘</a></li>
+        <li><a href="#ui">UI / UX</a></li>
+        <li><a href="#perf">성능 / 최적화</a></li>
+        <li><a href="#errors">에러 처리</a></li>
+        <li><a href="#test">테스트 계획</a></li>
+        <li><a href="#milestones">마일스톤</a></li>
+        <li><a href="#acceptance">인수 기준</a></li>
+      </ol>
+    </nav>
+    <div class="meta-block">
+      DOC&nbsp;ID&nbsp;&nbsp;: <span>SPEC-CAP-2026-01</span><br>
+      OWNER&nbsp;&nbsp;: <span>chobocho</span><br>
+      TARGET : <span>Chrome 120+</span><br>
+      MANIFEST: <span>v3</span>
+    </div>
+  </aside>
+
+  <!-- ====== Main ====== -->
+  <main>
+    <header class="doc-header">
+      <div class="tag-row">
+        <span class="tag mv3">MANIFEST V3</span>
+        <span class="tag ver">v1.0.0</span>
+        <span class="tag">CHROME EXTENSION</span>
+        <span class="tag prio">PRIORITY: HIGH</span>
+      </div>
+      <h1>웹페이지 PNG 캡처 확장 프로그램<br>작업지시서</h1>
+      <p class="subtitle">
+        현재 활성 탭의 보이는 영역(visible) 또는 전체 페이지(full-page)를
+        PNG 파일로 저장하는 Chrome Extension을 Manifest V3 기준으로 개발한다.
+        외부 런타임 라이브러리 의존 최소화, TDD 가능한 모듈 분리를 원칙으로 한다.
+      </p>
+    </header>
+
+    <!-- ===================== 1. Overview ===================== -->
+    <h2 id="overview">개요 및 목표</h2>
+    <p>
+      현재 시장의 캡처 확장은 ① 광고/추적 코드 포함, ② 외부 서버 업로드, ③ Manifest V2 잔존 등의 문제가 있다.
+      본 프로젝트는 <strong>로컬 전용</strong>, <strong>의존성 최소</strong>, <strong>MV3 완전 호환</strong>을 목표로
+      lightweight한 캡처 도구를 제작한다.
+    </p>
+    <h3><span class="id">G-01</span>핵심 목표</h3>
+    <ul>
+      <li>현재 탭의 보이는 영역을 즉시 PNG로 저장 (1-click)</li>
+      <li>전체 페이지(스크롤 포함)를 단일 PNG로 stitching</li>
+      <li>특정 CSS 셀렉터로 지정한 DOM 영역만 캡처</li>
+      <li>모든 처리는 클라이언트 측에서 수행 — 네트워크 통신 없음</li>
+      <li>외부 라이브러리 미사용 (vanilla JS / TypeScript)</li>
+    </ul>
+
+    <!-- ===================== 2. Scope ===================== -->
+    <h2 id="scope">범위 / 비범위</h2>
+    <table>
+      <thead>
+        <tr><th style="width:50%">In Scope</th><th>Out of Scope</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>PNG 단일 포맷 출력</td>
+          <td>JPEG / WebP / PDF 출력 (v2 검토)</td>
+        </tr>
+        <tr>
+          <td>전체 페이지 stitching (수직 스크롤)</td>
+          <td>수평 무한 스크롤 페이지</td>
+        </tr>
+        <tr>
+          <td>iframe 동일-출처(same-origin)만 캡처</td>
+          <td>cross-origin iframe 내부 픽셀</td>
+        </tr>
+        <tr>
+          <td>고정(fixed/sticky) 요소 중복 제거 옵션</td>
+          <td>SVG·Canvas·WebGL의 원본 비트맵 추출</td>
+        </tr>
+        <tr>
+          <td>로컬 다운로드 (<code>chrome.downloads</code>)</td>
+          <td>클라우드 업로드 / 외부 API 연동</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ===================== 3. Stack ===================== -->
+    <h2 id="stack">기술 스택</h2>
+    <table>
+      <thead><tr><th>분류</th><th>선택</th><th>이유</th></tr></thead>
+      <tbody>
+        <tr><td>언어</td><td><code>TypeScript 5.x</code> (strict)</td><td>타입 안정성, 리팩토링 비용 감소</td></tr>
+        <tr><td>번들러</td><td><code>esbuild</code> 또는 <code>vite</code></td><td>빠른 빌드, MV3 ESM 호환</td></tr>
+        <tr><td>테스트</td><td><code>vitest</code> + <code>jsdom</code></td><td>TDD-first, Canvas 모킹 용이</td></tr>
+        <tr><td>린트/포맷</td><td><code>eslint</code> + <code>prettier</code></td><td>일관된 코드 스타일</td></tr>
+        <tr><td>런타임 의존성</td><td><strong>없음</strong></td><td>번들 크기 최소화, 공급망 리스크 0</td></tr>
+      </tbody>
+    </table>
+    <div class="callout">
+      <strong>원칙</strong>
+      runtime dependency는 <code>0개</code>를 유지한다.
+      html2canvas, dom-to-image 등 well-known 라이브러리도 채택하지 않는다.
+      대신 <code>chrome.tabs.captureVisibleTab</code> + <code>OffscreenCanvas</code>로 직접 구현한다.
+    </div>
+
+    <!-- ===================== 4. Architecture ===================== -->
+    <h2 id="architecture">아키텍처</h2>
+    <p>MV3는 background를 <strong>service worker</strong>로만 허용하며 DOM 접근이 불가하다.
+       따라서 다음과 같이 책임을 분리한다:</p>
+    <div class="ascii">┌─────────────────────────────────────────────────────────────────┐
+│                        <span class="hi">USER ACTION</span>                              │
+│                  (toolbar icon click / shortcut)                │
+└────────────┬────────────────────────────────────────────────────┘
+             │
+             ▼
+┌──────────────────────────┐      message       ┌────────────────────┐
+│      <span class="hi">popup.html</span>          │ ─────────────────► │   <span class="hi">service_worker</span>   │
+│  (UI: capture mode 선택) │ ◄───────────────── │   (background.ts)  │
+└──────────────────────────┘   capture result   └──────┬─────────────┘
+                                                       │
+                          chrome.scripting.executeScript│
+                                                       ▼
+                                              ┌────────────────────┐
+                                              │  <span class="hi">content_script</span>    │
+                                              │  (DOM 측정 / 스크롤)│
+                                              └──────┬─────────────┘
+                                                     │ dataURL[]
+                                                     ▼
+                                              ┌────────────────────┐
+                                              │ <span class="hi">OffscreenCanvas</span>    │
+                                              │   stitching        │
+                                              └──────┬─────────────┘
+                                                     │ Blob (PNG)
+                                                     ▼
+                                              ┌────────────────────┐
+                                              │ chrome.downloads   │
+                                              └────────────────────┘
+</div>
+
+    <h3><span class="id">A-01</span>컴포넌트 책임</h3>
+    <table>
+      <thead><tr><th>컴포넌트</th><th>책임</th><th>접근 가능 API</th></tr></thead>
+      <tbody>
+        <tr><td><code>popup</code></td><td>모드 선택 UI, 옵션 토글</td><td>chrome.* 전부 (확장 컨텍스트)</td></tr>
+        <tr><td><code>service_worker</code></td><td>탭 캡처, 메시지 라우팅, 다운로드 트리거</td><td>chrome.tabs, chrome.scripting, chrome.downloads</td></tr>
+        <tr><td><code>content_script</code></td><td>페이지 크기 측정, 스크롤 제어, 고정요소 토글</td><td>DOM (페이지 컨텍스트)</td></tr>
+        <tr><td><code>offscreen_doc</code></td><td>이미지 stitching (OffscreenCanvas)</td><td>Canvas, Blob</td></tr>
+      </tbody>
+    </table>
+
+    <!-- ===================== 5. Structure ===================== -->
+    <h2 id="structure">파일 구조</h2>
+    <div class="ascii">capture-extension/
+├── <span class="hi">manifest.json</span>
+├── package.json
+├── tsconfig.json
+├── vite.config.ts
+├── src/
+│   ├── background/
+│   │   └── service_worker.ts        <span class="dim"># 메시지 허브, captureVisibleTab</span>
+│   ├── content/
+│   │   ├── measure.ts               <span class="dim"># 페이지 dimension 계산</span>
+│   │   ├── scroller.ts              <span class="dim"># 스크롤 시퀀스 제어</span>
+│   │   └── fixed-toggler.ts         <span class="dim"># fixed/sticky 요소 처리</span>
+│   ├── offscreen/
+│   │   ├── offscreen.html
+│   │   └── stitcher.ts              <span class="dim"># OffscreenCanvas로 합성</span>
+│   ├── popup/
+│   │   ├── popup.html
+│   │   ├── popup.css
+│   │   └── popup.ts
+│   ├── shared/
+│   │   ├── messages.ts              <span class="dim"># 메시지 타입 정의 (discriminated union)</span>
+│   │   ├── png-encoder.ts           <span class="dim"># Canvas → Blob 변환 wrapper</span>
+│   │   └── logger.ts
+│   └── types/
+│       └── globals.d.ts
+├── tests/
+│   ├── measure.test.ts
+│   ├── stitcher.test.ts
+│   └── messages.test.ts
+├── icons/
+│   ├── icon-16.png  icon-32.png  icon-48.png  icon-128.png
+└── README.md
+</div>
+
+    <!-- ===================== 6. Manifest ===================== -->
+    <h2 id="manifest">manifest.json</h2>
+    <pre data-lang="json"><code><span class="o">{</span>
+  <span class="s">"manifest_version"</span>: <span class="n">3</span>,
+  <span class="s">"name"</span>: <span class="s">"WebPage PNG Capture"</span>,
+  <span class="s">"version"</span>: <span class="s">"1.0.0"</span>,
+  <span class="s">"description"</span>: <span class="s">"현재 탭/전체 페이지를 PNG로 캡처합니다. 로컬 전용."</span>,
+  <span class="s">"default_locale"</span>: <span class="s">"ko"</span>,
+
+  <span class="c">// 필요한 최소 권한만 명시 — broad host 권한 회피</span>
+  <span class="s">"permissions"</span>: <span class="o">[</span>
+    <span class="s">"activeTab"</span>,        <span class="c">// 사용자 제스처 시 현재 탭에 한해 접근</span>
+    <span class="s">"scripting"</span>,        <span class="c">// content script 동적 주입</span>
+    <span class="s">"downloads"</span>,        <span class="c">// PNG 파일 저장</span>
+    <span class="s">"offscreen"</span>,        <span class="c">// MV3 OffscreenCanvas용 document</span>
+    <span class="s">"storage"</span>           <span class="c">// 사용자 옵션 저장</span>
+  <span class="o">]</span>,
+  <span class="c">// host_permissions는 비워두고 activeTab으로 처리 → 심사 통과율 ↑</span>
+  <span class="s">"host_permissions"</span>: <span class="o">[]</span>,
+
+  <span class="s">"background"</span>: <span class="o">{</span>
+    <span class="s">"service_worker"</span>: <span class="s">"background/service_worker.js"</span>,
+    <span class="s">"type"</span>: <span class="s">"module"</span>
+  <span class="o">}</span>,
+
+  <span class="s">"action"</span>: <span class="o">{</span>
+    <span class="s">"default_popup"</span>: <span class="s">"popup/popup.html"</span>,
+    <span class="s">"default_icon"</span>: <span class="o">{</span>
+      <span class="s">"16"</span>:  <span class="s">"icons/icon-16.png"</span>,
+      <span class="s">"32"</span>:  <span class="s">"icons/icon-32.png"</span>,
+      <span class="s">"48"</span>:  <span class="s">"icons/icon-48.png"</span>,
+      <span class="s">"128"</span>: <span class="s">"icons/icon-128.png"</span>
+    <span class="o">}</span>
+  <span class="o">}</span>,
+
+  <span class="s">"commands"</span>: <span class="o">{</span>
+    <span class="s">"capture-visible"</span>: <span class="o">{</span>
+      <span class="s">"suggested_key"</span>: <span class="o">{</span> <span class="s">"default"</span>: <span class="s">"Ctrl+Shift+S"</span> <span class="o">}</span>,
+      <span class="s">"description"</span>: <span class="s">"보이는 영역 캡처"</span>
+    <span class="o">}</span>,
+    <span class="s">"capture-fullpage"</span>: <span class="o">{</span>
+      <span class="s">"suggested_key"</span>: <span class="o">{</span> <span class="s">"default"</span>: <span class="s">"Ctrl+Shift+F"</span> <span class="o">}</span>,
+      <span class="s">"description"</span>: <span class="s">"전체 페이지 캡처"</span>
+    <span class="o">}</span>
+  <span class="o">}</span>,
+
+  <span class="s">"icons"</span>: <span class="o">{</span>
+    <span class="s">"16"</span>:  <span class="s">"icons/icon-16.png"</span>,
+    <span class="s">"128"</span>: <span class="s">"icons/icon-128.png"</span>
+  <span class="o">}</span>
+<span class="o">}</span>
+</code></pre>
+
+    <!-- ===================== 7. Features ===================== -->
+    <h2 id="features">기능 명세 (FR)</h2>
+
+    <h3><span class="id">FR-01</span>보이는 영역(Visible Viewport) 캡처</h3>
+    <ul>
+      <li>입력: 사용자가 popup의 "현재 화면" 버튼 클릭 또는 단축키 <code>Ctrl+Shift+S</code></li>
+      <li>처리: <code>chrome.tabs.captureVisibleTab(windowId, { format: 'png' })</code> 호출</li>
+      <li>출력: <code>screenshot_{YYYYMMDD-HHmmss}_{tabTitle}.png</code></li>
+    </ul>
+
+    <h3><span class="id">FR-02</span>전체 페이지(Full Page) 캡처</h3>
+    <ul>
+      <li>scrollHeight 측정 → viewport 단위로 분할 → 순차 캡처 → OffscreenCanvas에서 stitching</li>
+      <li>스크롤 사이 안정화 대기: <code>requestAnimationFrame</code> × 2 + 50ms debounce</li>
+      <li>마지막 조각은 overlap을 잘라내어 중복 픽셀 제거</li>
+      <li><code>captureVisibleTab</code>의 quota 제한(초당 ~2회) 회피용 throttle</li>
+    </ul>
+
+    <h3><span class="id">FR-03</span>고정 요소(fixed / sticky) 처리</h3>
+    <p>스크롤마다 고정 헤더가 반복 캡처되는 문제를 해결한다.</p>
+    <pre data-lang="ts"><code><span class="c">// 캡처 중에만 fixed/sticky → static 으로 강제 변환</span>
+<span class="k">function</span> <span class="fn">toggleFixedElements</span>(<span class="n">hide</span>: <span class="n">boolean</span>): <span class="n">RestoreFn</span> <span class="o">{</span>
+  <span class="k">const</span> <span class="n">restored</span>: <span class="n">Array</span><span class="o">&lt;</span><span class="o">() =&gt;</span> <span class="n">void</span><span class="o">&gt;</span> = <span class="o">[]</span>;
+  <span class="k">for</span> (<span class="k">const</span> <span class="n">el</span> <span class="k">of</span> <span class="fn">document</span>.<span class="fn">querySelectorAll</span><span class="o">&lt;</span><span class="n">HTMLElement</span><span class="o">&gt;</span>(<span class="s">'*'</span>)) <span class="o">{</span>
+    <span class="k">const</span> <span class="n">cs</span> = <span class="fn">getComputedStyle</span>(<span class="n">el</span>);
+    <span class="k">if</span> (<span class="n">cs</span>.<span class="n">position</span> === <span class="s">'fixed'</span> || <span class="n">cs</span>.<span class="n">position</span> === <span class="s">'sticky'</span>) <span class="o">{</span>
+      <span class="k">const</span> <span class="n">prev</span> = <span class="n">el</span>.<span class="n">style</span>.<span class="n">position</span>;
+      <span class="n">el</span>.<span class="n">style</span>.<span class="n">position</span> = <span class="n">hide</span> ? <span class="s">'absolute'</span> : <span class="n">prev</span>;
+      <span class="n">restored</span>.<span class="fn">push</span>(<span class="o">() =&gt;</span> (<span class="n">el</span>.<span class="n">style</span>.<span class="n">position</span> = <span class="n">prev</span>));
+    <span class="o">}</span>
+  <span class="o">}</span>
+  <span class="k">return</span> <span class="o">() =&gt;</span> <span class="n">restored</span>.<span class="fn">forEach</span>(<span class="n">fn</span> <span class="o">=&gt;</span> <span class="fn">fn</span>());
+<span class="o">}</span>
+</code></pre>
+
+    <h3><span class="id">FR-04</span>영역(Selector) 캡처</h3>
+    <ul>
+      <li>옵션 입력 필드에 CSS selector 입력 (예: <code>main article</code>)</li>
+      <li>대상 요소의 <code>getBoundingClientRect()</code>로 영역 산출 → 전체 캡처 후 crop</li>
+    </ul>
+
+    <h3><span class="id">FR-05</span>파일 저장</h3>
+    <ul>
+      <li><code>chrome.downloads.download({ url: blobUrl, filename, saveAs: false })</code></li>
+      <li>옵션에서 <code>saveAs: true</code> 토글 가능 (저장 위치 선택 다이얼로그)</li>
+      <li>Blob URL은 저장 완료 후 <code>URL.revokeObjectURL</code>로 해제 (메모리 누수 방지)</li>
+    </ul>
+
+    <!-- ===================== 8. Capture Algorithm ===================== -->
+    <h2 id="capture">캡처 알고리즘</h2>
+
+    <h3><span class="id">ALG-01</span>Full Page Stitching — 의사코드</h3>
+    <pre data-lang="pseudocode"><code><span class="k">function</span> <span class="fn">captureFullPage</span>(tabId):
+    <span class="c"># 1) 페이지 메트릭 수집</span>
+    metrics = inject(measure.ts) on tabId
+    <span class="c"># metrics = { pageWidth, pageHeight, viewportWidth, viewportHeight, dpr }</span>
+
+    <span class="c"># 2) 고정 요소 비활성화 + 초기 스크롤 위치 백업</span>
+    inject(fixed-toggler.ts:hide)
+    origScroll = window.scrollY
+
+    <span class="c"># 3) 조각 캡처 루프</span>
+    pieces = []
+    y = 0
+    <span class="k">while</span> y &lt; metrics.pageHeight:
+        scrollTo(0, y)
+        await raf() ; await raf() ; await sleep(50)        <span class="c"># 안정화</span>
+        dataUrl = chrome.tabs.captureVisibleTab({ format: <span class="s">'png'</span> })
+        pieces.push({ y, dataUrl })
+        y += metrics.viewportHeight
+        await sleep(<span class="n">120</span>)                                <span class="c"># API quota 회피</span>
+
+    <span class="c"># 4) 원상복구</span>
+    inject(fixed-toggler.ts:restore)
+    scrollTo(0, origScroll)
+
+    <span class="c"># 5) OffscreenCanvas에서 합성</span>
+    canvas = <span class="k">new</span> OffscreenCanvas(
+        metrics.pageWidth  * metrics.dpr,
+        metrics.pageHeight * metrics.dpr)
+    ctx = canvas.getContext(<span class="s">'2d'</span>)
+
+    <span class="k">for</span> piece <span class="k">in</span> pieces:
+        bitmap = <span class="k">await</span> createImageBitmap(dataUrlToBlob(piece.dataUrl))
+        <span class="c"># 마지막 조각 overlap 제거</span>
+        drawHeight = min(bitmap.height,
+                         metrics.pageHeight * metrics.dpr - piece.y * metrics.dpr)
+        ctx.drawImage(bitmap, <span class="n">0</span>, piece.y * metrics.dpr,
+                      bitmap.width, drawHeight,
+                      <span class="n">0</span>, piece.y * metrics.dpr,
+                      bitmap.width, drawHeight)
+        bitmap.close()                                      <span class="c"># GC 도움</span>
+
+    <span class="c"># 6) PNG 인코딩 → 다운로드</span>
+    blob = <span class="k">await</span> canvas.convertToBlob({ type: <span class="s">'image/png'</span> })
+    chrome.downloads.download(URL.createObjectURL(blob), filename)
+</code></pre>
+
+    <div class="callout warn">
+      <strong>주의 — captureVisibleTab 제약</strong>
+      <code>chrome.tabs.captureVisibleTab</code>은 윈도우당 <strong>초당 ~2회</strong> 호출 제한이 있다.
+      <code>MAX_CAPTURE_VISIBLE_TAB_CALLS_PER_SECOND</code> 위반 시 <code>"MAX_CAPTURE..."</code> 에러가 던져진다.
+      반드시 호출 간 <code>≥ 120ms</code> 지연을 두고, 실패 시 exponential backoff(최대 3회) 재시도한다.
+    </div>
+
+    <h3><span class="id">ALG-02</span>복잡도 분석</h3>
+    <table>
+      <thead><tr><th>항목</th><th>복잡도</th><th>비고</th></tr></thead>
+      <tbody>
+        <tr><td>조각 수</td><td><code>n = ⌈H / vh⌉</code></td><td>H=페이지 높이, vh=뷰포트 높이</td></tr>
+        <tr><td>총 시간</td><td><code>O(n)</code>, 약 <code>n × (120ms + 캡처)</code></td><td>10,000px 페이지 ≈ 12회 ≈ 2초</td></tr>
+        <tr><td>메모리</td><td><code>O(W × H × 4)</code> bytes</td><td>4K 페이지 ≈ 36MB Canvas + 조각</td></tr>
+        <tr><td>최적화</td><td>조각을 즉시 drawImage 후 close()</td><td>peak memory를 1/n로 절감</td></tr>
+      </tbody>
+    </table>
+
+    <!-- ===================== 9. UI ===================== -->
+    <h2 id="ui">UI / UX</h2>
+    <h3><span class="id">UI-01</span>Popup 구성 (340 × 380px)</h3>
+    <div class="ascii">┌──────────────────────────────────────────────┐
+│  📸  WebPage PNG Capture            v1.0.0   │
+├──────────────────────────────────────────────┤
+│                                              │
+│   <span class="hi">[ 📷  현재 화면 캡처 ]</span>      ⌘⇧S         │
+│   <span class="hi">[ 📜  전체 페이지 캡처 ]</span>    ⌘⇧F         │
+│   <span class="hi">[ 🎯  영역 캡처 ]</span>                       │
+│         └─ selector: <span class="dim">main article</span>           │
+│                                              │
+│   ┌─ 옵션 ───────────────────────────────┐   │
+│   │ ☑ 저장 위치 묻기                     │   │
+│   │ ☑ 고정 헤더 자동 숨김                │   │
+│   │ ☐ 캡처 후 클립보드에도 복사          │   │
+│   └──────────────────────────────────────┘   │
+│                                              │
+│   상태: <span class="dim">대기 중</span>                          │
+└──────────────────────────────────────────────┘
+</div>
+
+    <h3><span class="id">UI-02</span>인터랙션 가이드</h3>
+    <ul>
+      <li>캡처 중 버튼 disabled + 스피너 + 진행률 표시 (<code>3/12 조각 캡처 중...</code>)</li>
+      <li>에러 시 popup 하단에 빨간 배너 + "다시 시도" 버튼</li>
+      <li>성공 시 토스트 알림 + 다운로드 폴더 열기 링크</li>
+      <li>모든 텍스트는 <code>_locales/ko</code>, <code>_locales/en</code>으로 i18n 제공</li>
+    </ul>
+
+    <!-- ===================== 10. Performance ===================== -->
+    <h2 id="perf">성능 / 최적화</h2>
+    <table>
+      <thead><tr><th>지표</th><th>목표</th><th>측정 방법</th></tr></thead>
+      <tbody>
+        <tr><td>Popup 첫 페인트</td><td>&lt; 100ms</td><td>Performance API</td></tr>
+        <tr><td>Visible 캡처 완료</td><td>&lt; 500ms</td><td>버튼 클릭 → 다운로드 트리거</td></tr>
+        <tr><td>Full-page (10,000px) 캡처</td><td>&lt; 3s</td><td>벤치 페이지로 10회 측정 중앙값</td></tr>
+        <tr><td>번들 크기 (압축)</td><td>&lt; 30KB</td><td>esbuild --minify 결과</td></tr>
+        <tr><td>Peak memory</td><td>&lt; 200MB (4K 페이지)</td><td>chrome://tasks 측정</td></tr>
+      </tbody>
+    </table>
+    <h3><span class="id">PERF-01</span>주요 최적화 기법</h3>
+    <ul>
+      <li><strong>Transferable objects</strong>: content_script ↔ offscreen은 dataURL 대신 <code>Blob</code> 또는 <code>ImageBitmap</code>으로 전달</li>
+      <li><strong>OffscreenCanvas</strong>: 메인 스레드 블로킹 회피, Worker로 이동 가능</li>
+      <li><strong>Stream 합성</strong>: 모든 조각을 모은 후가 아닌, 도착 즉시 <code>drawImage</code> + <code>bitmap.close()</code></li>
+      <li><strong>DPR 1배 모드 옵션</strong>: Retina 환경에서 4× 메모리 사용 회피</li>
+      <li><strong>Service worker idle</strong>: 5초 무활동 시 자체 종료 허용 (MV3 권장)</li>
+    </ul>
+
+    <!-- ===================== 11. Errors ===================== -->
+    <h2 id="errors">에러 처리</h2>
+    <table>
+      <thead><tr><th>코드</th><th>상황</th><th>대응</th></tr></thead>
+      <tbody>
+        <tr><td><code>E_PROTECTED_PAGE</code></td><td>chrome://, Web Store 등 캡처 금지 페이지</td><td>"이 페이지는 캡처할 수 없습니다" 안내</td></tr>
+        <tr><td><code>E_QUOTA_EXCEEDED</code></td><td>captureVisibleTab 초당 호출 초과</td><td>200ms × 2^n 백오프, 최대 3회 재시도</td></tr>
+        <tr><td><code>E_PERMISSION_DENIED</code></td><td>downloads 권한 거부</td><td>popup에서 권한 재요청 버튼</td></tr>
+        <tr><td><code>E_PAGE_TOO_LARGE</code></td><td>Canvas 최대 크기 (≈ 32,767px) 초과</td><td>경고 + 영역 분할 캡처 권장</td></tr>
+        <tr><td><code>E_SELECTOR_INVALID</code></td><td>FR-04 셀렉터가 일치하지 않음</td><td>입력 필드 옆 inline 에러</td></tr>
+      </tbody>
+    </table>
+
+    <!-- ===================== 12. Test ===================== -->
+    <h2 id="test">테스트 계획</h2>
+    <p>TDD-first 원칙. 신규 모듈은 테스트 먼저 작성한다.</p>
+    <h3><span class="id">T-01</span>단위 테스트 (vitest)</h3>
+    <ul>
+      <li><code>measure.test.ts</code>: scrollHeight/clientHeight/dpr 케이스 매트릭스</li>
+      <li><code>stitcher.test.ts</code>: 3장 조각 합성 결과의 픽셀 일치 (canvas mock)</li>
+      <li><code>messages.test.ts</code>: 메시지 discriminated union의 type guard 검증</li>
+      <li><code>png-encoder.test.ts</code>: Blob MIME, magic number(<code>89 50 4E 47</code>) 검증</li>
+    </ul>
+    <h3><span class="id">T-02</span>수동 E2E 시나리오</h3>
+    <ol>
+      <li>일반 페이지 (예: example.com) - visible 캡처</li>
+      <li>긴 스크롤 페이지 (위키피디아 긴 문서) - full-page 캡처</li>
+      <li>고정 헤더 페이지 (GitHub) - 헤더 중복 없음 확인</li>
+      <li>SPA + lazy-load (YouTube 검색 결과) - 스크롤 트리거 lazy 이미지 정상 캡처</li>
+      <li>보호 페이지 (chrome://settings) - 에러 메시지 출력 확인</li>
+      <li>Galaxy Z Fold 7 dev mode width(<code>768/2208px</code>) 시뮬레이션 - layout 정상</li>
+    </ol>
+
+    <!-- ===================== 13. Milestones ===================== -->
+    <h2 id="milestones">마일스톤</h2>
+    <table>
+      <thead><tr><th>Phase</th><th>산출물</th><th>기간(d)</th><th>완료 기준</th></tr></thead>
+      <tbody>
+        <tr><td>P1. Bootstrap</td><td>manifest, 빌드 파이프라인, hello popup</td><td>1</td><td>로컬 unpacked load 성공</td></tr>
+        <tr><td>P2. Visible Capture (FR-01)</td><td>service_worker ↔ popup 메시지 + 다운로드</td><td>1</td><td>example.com 캡처 PNG 저장</td></tr>
+        <tr><td>P3. Full Page (FR-02)</td><td>measure, scroller, stitcher</td><td>3</td><td>위키 긴 문서 3초 내 캡처</td></tr>
+        <tr><td>P4. Fixed handling (FR-03)</td><td>fixed-toggler</td><td>1</td><td>GitHub 헤더 중복 없음</td></tr>
+        <tr><td>P5. Selector + Options</td><td>FR-04, FR-05 옵션, i18n</td><td>2</td><td>옵션 영구 저장</td></tr>
+        <tr><td>P6. Hardening</td><td>에러 처리, 백오프, 테스트</td><td>2</td><td>커버리지 ≥ 80%</td></tr>
+        <tr><td>P7. Release</td><td>아이콘, 스크린샷, store listing</td><td>1</td><td>Web Store 심사 제출</td></tr>
+      </tbody>
+    </table>
+    <div class="callout info">
+      <strong>총 예상 공수</strong>
+      약 <code>11 man-day</code>. P3와 P6에 안정화 시간 확보. 각 Phase 종료 시 Git tag로 체크포인트.
+    </div>
+
+    <!-- ===================== 14. Acceptance ===================== -->
+    <h2 id="acceptance">인수 기준 (Definition of Done)</h2>
+    <ul class="checklist">
+      <li>FR-01 ~ FR-05 모든 기능 정상 동작</li>
+      <li>runtime dependency = 0 (package.json devDependencies만 존재)</li>
+      <li>vitest 커버리지 ≥ 80% (statements, branches, functions)</li>
+      <li>10,000px 페이지 full-page 캡처가 3초 이내 완료</li>
+      <li>chrome://, Web Store 등 보호 페이지에서 명시적 에러 메시지 출력</li>
+      <li>captureVisibleTab quota 에러 시 자동 백오프 후 복구</li>
+      <li>한국어/영어 i18n 완비 (<code>_locales/ko</code>, <code>_locales/en</code>)</li>
+      <li>Manifest V3 정책 위반 0건 (chrome-webstore-policy linter)</li>
+      <li>빌드 산출물 압축 시 ≤ 30KB</li>
+      <li>README.md에 설치/개발/빌드/테스트 가이드 작성</li>
+      <li>LICENSE (MIT 또는 사용자 지정) 파일 포함</li>
+    </ul>
+
+    <footer>
+      <span>SPEC-CAP-2026-01 · WebPage PNG Capture Extension</span>
+      <span>chobocho · Samsung Electronics · 2026</span>
+    </footer>
+
+  </main>
+</div>
+</body>
+</html>

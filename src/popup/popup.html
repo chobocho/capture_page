@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="./popup.css">
+</head>
+<body>
+  <header>
+    <h1 id="title">WebPage PNG Capture</h1>
+    <span id="version" class="version">v1.0.0</span>
+  </header>
+
+  <section class="actions">
+    <button id="btn-visible" class="btn btn-primary" data-mode="visible">
+      <span class="btn-icon">&#x1F4F7;</span>
+      <span id="label-visible">Capture Visible</span>
+      <kbd>Ctrl+Shift+S</kbd>
+    </button>
+    <button id="btn-fullpage" class="btn btn-primary" data-mode="fullpage">
+      <span class="btn-icon">&#x1F4DC;</span>
+      <span id="label-fullpage">Capture Full Page</span>
+      <kbd>Ctrl+Shift+F</kbd>
+    </button>
+    <button id="btn-selector" class="btn btn-primary" data-mode="selector">
+      <span class="btn-icon">&#x1F3AF;</span>
+      <span id="label-selector">Capture Selector</span>
+    </button>
+    <div id="selector-row" class="selector-row hidden">
+      <input id="selector-input" type="text" placeholder="main article" spellcheck="false">
+      <span id="selector-error" class="error-inline hidden"></span>
+    </div>
+  </section>
+
+  <section class="options">
+    <h2 id="options-title">Options</h2>
+    <label class="toggle">
+      <input id="opt-save-as" type="checkbox">
+      <span id="label-save-as">Ask save location</span>
+    </label>
+    <label class="toggle">
+      <input id="opt-hide-fixed" type="checkbox" checked>
+      <span id="label-hide-fixed">Auto-hide fixed headers</span>
+    </label>
+    <label class="toggle">
+      <input id="opt-clipboard" type="checkbox">
+      <span id="label-clipboard">Copy to clipboard</span>
+    </label>
+  </section>
+
+  <footer>
+    <div id="status" class="status">Idle</div>
+    <div id="progress" class="progress hidden">
+      <div id="progress-bar" class="progress-bar"></div>
+    </div>
+    <div id="error-banner" class="error-banner hidden">
+      <span id="error-msg"></span>
+      <button id="btn-retry" class="btn-retry">Retry</button>
+    </div>
+  </footer>
+
+  <script type="module" src="./popup.ts"></script>
+</body>
+</html>

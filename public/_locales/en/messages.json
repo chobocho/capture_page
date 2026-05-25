@@ -1,0 +1,66 @@
+{
+  "extName": {
+    "message": "WebPage PNG Capture"
+  },
+  "extDescription": {
+    "message": "Capture current tab or full page as PNG. Local only."
+  },
+  "cmdCaptureVisible": {
+    "message": "Capture visible area"
+  },
+  "cmdCaptureFullpage": {
+    "message": "Capture full page"
+  },
+  "captureVisible": {
+    "message": "Capture Visible"
+  },
+  "captureFullpage": {
+    "message": "Capture Full Page"
+  },
+  "captureSelector": {
+    "message": "Capture Selector"
+  },
+  "selectorPlaceholder": {
+    "message": "Enter CSS selector (e.g. main article)"
+  },
+  "optSaveAs": {
+    "message": "Ask save location"
+  },
+  "optHideFixed": {
+    "message": "Auto-hide fixed headers"
+  },
+  "optCopyClipboard": {
+    "message": "Also copy to clipboard"
+  },
+  "statusIdle": {
+    "message": "Idle"
+  },
+  "statusCapturing": {
+    "message": "Capturing $CURRENT$/$TOTAL$...",
+    "placeholders": {
+      "current": { "content": "$1" },
+      "total": { "content": "$2" }
+    }
+  },
+  "statusComplete": {
+    "message": "Capture complete!"
+  },
+  "errProtectedPage": {
+    "message": "This page cannot be captured."
+  },
+  "errPageTooLarge": {
+    "message": "Page is too large (max 32,767px)."
+  },
+  "errSelectorInvalid": {
+    "message": "No matching element found."
+  },
+  "errQuotaExceeded": {
+    "message": "Capture rate limit exceeded. Please try again."
+  },
+  "errPermissionDenied": {
+    "message": "Download permission denied."
+  },
+  "retry": {
+    "message": "Retry"
+  }
+}
