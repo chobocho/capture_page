@@ -81,7 +81,7 @@ async function ensureOffscreenDocument(): Promise<void> {
 
   await chrome.offscreen.createDocument({
     url: 'offscreen/offscreen.html',
-    reasons: [chrome.offscreen.Reason.CANVAS],
+    reasons: [chrome.offscreen.Reason.BLOBS],
     justification: 'Stitching captured viewport images into full-page PNG',
   });
 }
