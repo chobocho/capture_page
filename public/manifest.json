@@ -35,7 +35,7 @@
       "description": "__MSG_cmdCaptureVisible__"
     },
     "capture-fullpage": {
-      "suggested_key": { "default": "Ctrl+Alt+F" },
+      "suggested_key": { "default": "Alt+Shift+F" },
       "description": "__MSG_cmdCaptureFullpage__"
     }
   },
